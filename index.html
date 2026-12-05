@@ -80,7 +80,7 @@ function show(type){
   document.getElementById('links').hidden = false;
   document.getElementById('title').textContent = bad ? 'Нам жаль 😔' : type === 'good' ? 'Спасибо! 🎉' : 'Мы на связи';
   document.getElementById('text').textContent = bad ? 'Напишите, что пошло не так, мы разберёмся.' : type === 'good' ? 'Будем рады вашему отзыву и подписке.' : 'Выберите, как вам удобнее.';
-  const msg = encodeURIComponent(bad ? 'Здравствуйте! Хочу оставить замечание: ' : 'Здравствуйте!');
+  const msg = encodeURIComponent('Здравствуйте! Перехожу к вам с сайта Sprint Center, чтобы оставить отзыв о вашем сервисе');
   set('wa', WHATSAPP && `https://wa.me/${WHATSAPP}?text=${msg}`);
   set('gis', GIS);
   set('ig', INSTAGRAM);

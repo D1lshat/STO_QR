@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprint Center 312 — СТО</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,sans-serif;color:#fff;display:flex;justify-content:center;align-items:center;padding:18px;background:radial-gradient(circle at 15% 0,#ff7a1866,transparent 45%),radial-gradient(circle at 100% 100%,#2563eb55,transparent 50%),#090c12}
+main{width:100%;max-width:400px;background:#ffffff0d;border:1px solid #ffffff1f;border-radius:32px;padding:30px 20px 22px;text-align:center;backdrop-filter:blur(18px);box-shadow:0 30px 70px #0009;animation:up .6s ease both}
+.badge{width:92px;height:92px;margin:0 auto 14px;border-radius:28px;display:grid;place-items:center;font:italic 900 30px system-ui;background:linear-gradient(135deg,#ffc233,#ff5a1f);box-shadow:0 12px 34px #ff6a1f77;transform:rotate(-4deg)}
+.logo{font:italic 900 27px system-ui;letter-spacing:.5px}
+.logo b{color:#ffa21f}
+.sub{margin-top:6px;font-size:12px;letter-spacing:3px;color:#94a3b8;text-transform:uppercase}
+.stripe{height:4px;width:110px;margin:16px auto 0;border-radius:9px;background:linear-gradient(90deg,#ffc233,#ff5a1f,transparent)}
+h1{font-size:23px;margin:22px 0 16px}
+p{color:#a9b6c9;line-height:1.5;font-size:15px}
+button,.btn{font:inherit;color:#fff;border:0;cursor:pointer;text-decoration:none}
+.row{display:flex;gap:14px}
+.rate{flex:1;padding:20px 0 16px;border-radius:22px;font-weight:700;border:1px solid #ffffff22;transition:transform .15s}
+.rate span{display:block;font-size:52px;margin-bottom:6px}
+.bad{background:linear-gradient(160deg,#ef444455,#ef444414)}
+.good{background:linear-gradient(160deg,#10b98166,#10b98114)}
+.rate:active,.btn:active{transform:scale(.96)}
+.btn{display:flex;align-items:center;gap:14px;width:100%;padding:13px 14px;margin-top:11px;border-radius:20px;background:#ffffff12;border:1px solid #ffffff1c;font-weight:700;text-align:left;transition:transform .15s;animation:up .4s ease both}
+.btn i{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;font-style:normal;font-size:22px;background:var(--c)}
+.btn small{display:block;font-weight:400;color:#a9b6c9;font-size:12px;margin-top:2px}
+.btn em{margin-left:auto;font-style:normal;color:#64748b;font-size:22px}
+.main{border-color:#ffa21f;background:#ffa21f24}
+.back{margin-top:18px;background:none;color:#94a3b8}
+#toast{position:fixed;bottom:20px;background:#fff;color:#111;padding:12px 18px;border-radius:14px;font-size:14px}
+[hidden]{display:none!important}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+</style>
+</head>
+<body>
+<main>
+  <div class="badge">312</div>
+  <div class="logo">SPRINT <b>CENTER</b></div>
+  <div class="sub">СТО · 312</div>
+  <div class="stripe"></div>
+  <p style="margin:14px 0 0;font-size:13px">📍 Комсомольская, 177/1, Лебединовка<br>🕘 Ежедневно 09:00–19:00</p>
+
+  <section id="start">
+    <h1>Как вам наша работа?</h1>
+    <div class="row">
+      <button class="rate bad" onclick="show('bad')"><span>😕</span>Плохо</button>
+      <button class="rate good" onclick="show('good')"><span>🤩</span>Отлично</button>
+    </div>
+    <button class="btn" onclick="show('all')"><i style="--c:#ffffff1f">🔗</i><span>Наши контакты<small>без оценки</small></span><em>›</em></button>
+  </section>
+
+  <section id="links" hidden>
+    <h1 id="title"></h1>
+    <p id="text"></p>
+    <div id="list">
+      <a class="btn" id="gis" target="_blank" rel="noopener"><i style="--c:#19aa1e">⭐</i><span>2ГИС<small>Отзыв и маршрут до нас</small></span><em>›</em></a>
+      <a class="btn" id="wa" target="_blank" rel="noopener"><i style="--c:#25d366">💬</i><span>WhatsApp<small>Запись на ремонт</small></span><em>›</em></a>
+      <a class="btn" id="ig" target="_blank" rel="noopener"><i style="--c:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)">📸</i><span>Instagram<small>Наши работы и новости</small></span><em>›</em></a>
+    </div>
+    <button class="back" onclick="location.reload()">← Назад</button>
+  </section>
+</main>
+
+<script>
+// ===== ЗАПОЛНИТЕ СВОИ ДАННЫЕ. Пустая строка = кнопка скрыта =====
+const GIS       = "https://2gis.kg/bishkek/firm/70000001062805326";   // ссылка на вашу карточку 2ГИС
+const WHATSAPP  = "996708005000";   // только цифры, например 996XXXXXXXXX
+const INSTAGRAM = "https://www.instagram.com/sprint_center312";
+// ================================================================
+
+function set(id, url){
+  const a = document.getElementById(id);
+  a.hidden = !url;
+  if(url) a.href = url;
+}
+function show(type){
+  const bad = type === 'bad';
+  document.getElementById('start').hidden = true;
+  document.getElementById('links').hidden = false;
+  document.getElementById('title').textContent = bad ? 'Нам жаль 😔' : type === 'good' ? 'Спасибо! 🎉' : 'Мы на связи';
+  document.getElementById('text').textContent = bad ? 'Напишите, что пошло не так, мы разберёмся.' : type === 'good' ? 'Будем рады вашему отзыву и подписке.' : 'Выберите, как вам удобнее.';
+  const msg = encodeURIComponent(bad ? 'Здравствуйте! Хочу оставить замечание: ' : 'Здравствуйте!');
+  set('wa', WHATSAPP && `https://wa.me/${WHATSAPP}?text=${msg}`);
+  set('gis', GIS);
+  set('ig', INSTAGRAM);
+  const order = bad ? ['wa','gis','ig'] : type === 'good' ? ['gis','ig','wa'] : ['ig','gis','wa'];
+  order.forEach((id,i)=>{
+    const a = document.getElementById(id);
+    a.classList.toggle('main', i===0);
+    document.getElementById('list').appendChild(a);
+  });
+}
+</script>
+</body>
+</html>

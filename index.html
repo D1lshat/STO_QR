@@ -69,6 +69,19 @@ const WHATSAPP  = "996708005000";   // только цифры, например
 const INSTAGRAM = "https://www.instagram.com/sprint_center312";
 // ================================================================
 
+const METRIKA_ID = 0;   // номер счётчика Яндекс Метрики
+if(METRIKA_ID){
+  window.ym = window.ym || function(){ (ym.a = ym.a || []).push(arguments); };
+  ym.l = Date.now();
+  const sc = document.createElement('script'); sc.async = true; sc.src = 'https://mc.yandex.ru/metrika/tag.js';
+  document.head.appendChild(sc);
+  ym(METRIKA_ID, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true });
+}
+function goal(name){ if(METRIKA_ID) ym(METRIKA_ID, 'reachGoal', name); }
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.btn');
+  if(a) goal('click_' + a.id);
+});
 function set(id, url){
   const a = document.getElementById(id);
   a.hidden = !url;
@@ -76,6 +89,7 @@ function set(id, url){
 }
 function show(type){
   const bad = type === 'bad';
+  goal('rate_' + type);
   document.getElementById('start').hidden = true;
   document.getElementById('links').hidden = false;
   document.getElementById('title').textContent = bad ? 'Нам жаль 😔' : type === 'good' ? 'Спасибо! 🎉' : 'Мы на связи';

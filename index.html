@@ -32,6 +32,17 @@ button,.btn{font:inherit;color:#fff;border:0;cursor:pointer;text-decoration:none
 [hidden]{display:none!important}
 @keyframes up{from{opacity:0;transform:translateY(16px)}}
 </style>
+<!-- Yandex.Metrika counter -->
+<script>
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+m[i].l=1*new Date();
+for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=114923878','ym');
+ym(114923878,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114923878" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<!-- /Yandex.Metrika counter -->
 </head>
 <body>
 <main>
@@ -70,13 +81,6 @@ const INSTAGRAM = "https://www.instagram.com/sprint_center312";
 // ================================================================
 
 const METRIKA_ID = 114923878;   // номер счётчика Яндекс Метрики
-if(METRIKA_ID){
-  window.ym = window.ym || function(){ (ym.a = ym.a || []).push(arguments); };
-  ym.l = Date.now();
-  const sc = document.createElement('script'); sc.async = true; sc.src = 'https://mc.yandex.ru/metrika/tag.js';
-  document.head.appendChild(sc);
-  ym(METRIKA_ID, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true });
-}
 function goal(name){ if(METRIKA_ID) ym(METRIKA_ID, 'reachGoal', name); }
 document.addEventListener('click', e => {
   const a = e.target.closest('a.btn');
